@@ -2,16 +2,21 @@
 import Layout from '../layouts/Layout.astro';
 
 const services = [
-  { title: 'AI Chat Bots', text: 'WhatsApp and website assistants that answer customers 24/7 and capture leads while you sleep.' },
-  { title: 'Workflow Automation', text: 'Connect your forms, spreadsheets, email and CRM so routine work runs by itself.' },
-  { title: 'Lead-Generation Websites', text: 'Simple, fast websites built to turn visitors into enquiries.' },
-  { title: 'Automated Reports', text: 'help small business to automate reports.'},
+  { title: 'Workflow Automation', text: 'Stop doing the same task every day. I connect the tools you already use, like forms, email and spreadsheets, so routine work happens automatically.' },
+  { title: 'AI Chat Bots', text: 'A friendly assistant on your website or WhatsApp that answers common questions 24/7 and collects customer enquiries for you.' },
+  { title: 'Lead-Generation Websites', text: 'A simple, mobile-friendly website that clearly explains what you do and makes it easy for customers to contact you.' },
+  { title: 'Excel Report Automation', text: 'Your daily, weekly or monthly Excel reports built automatically. No more copying and pasting data by hand.' },
+];
+
+const projects = [
+  { title: 'Field Appointment Planner', text: 'A capacity-planning concept that assigns appointments by zone and time slot, so field teams get balanced schedules and customers get faster visits.' },
+  { title: 'Operations Reporting Dashboard', text: 'A reporting concept that tracks incoming requests, completed work, backlog and SLA in one view, so managers can spot delays early.' },
 ];
 ---
 <Layout>
   <!-- HERO -->
   <section class="mx-auto max-w-5xl px-4 py-20 md:py-28">
-    <p class="text-sm font-semibold uppercase tracking-wide text-teal-600">AI & Automation for Small Businesses</p>
+    <p class="text-sm font-semibold uppercase tracking-wide text-teal-600">Simple AI & automation · no tech skills needed</p>
     <h1 class="mt-3 text-4xl font-bold leading-tight md:text-5xl">
       Save hours every week and never miss a customer enquiry.
     </h1>
@@ -29,7 +34,7 @@ const services = [
   <section id="services" class="bg-slate-50 py-20">
     <div class="mx-auto max-w-5xl px-4">
       <h2 class="text-3xl font-bold">Services</h2>
-      <div class="mt-10 grid gap-6 md:grid-cols-3">
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
         {services.map((s) => (
           <div class="rounded-xl border border-slate-200 bg-white p-6">
             <h3 class="text-lg font-semibold">{s.title}</h3>
@@ -39,6 +44,28 @@ const services = [
       </div>
     </div>
   </section>
+  
+<!-- HOW IT WORKS -->
+<section class="mx-auto max-w-5xl px-4 py-20">
+  <h2 class="text-3xl font-bold">How it works</h2>
+  <div class="mt-10 grid gap-8 md:grid-cols-3">
+    <div>
+      <p class="text-4xl font-bold text-teal-600">1</p>
+      <h3 class="mt-2 text-lg font-semibold">Free chat</h3>
+      <p class="mt-1 text-slate-600">Tell me what takes up your time. I'll suggest what can be automated, in plain language.</p>
+    </div>
+    <div>
+      <p class="text-4xl font-bold text-teal-600">2</p>
+      <h3 class="mt-2 text-lg font-semibold">I build it</h3>
+      <p class="mt-1 text-slate-600">I set everything up with the tools you already use, and show you how it works.</p>
+    </div>
+    <div>
+      <p class="text-4xl font-bold text-teal-600">3</p>
+      <h3 class="mt-2 text-lg font-semibold">You save time</h3>
+      <p class="mt-1 text-slate-600">Routine work runs on its own, so you can focus on your customers.</p>
+    </div>
+  </div>
+</section>
 
   <!-- ABOUT -->
   <section id="about" class="mx-auto max-w-5xl px-4 py-20">
@@ -47,11 +74,15 @@ const services = [
       For over 10 years I've analysed and automated processes in the telecom industry.
       Now I bring that same thinking to small businesses: find the repetitive work, automate it, and free you up to serve customers.
     </p>
-    <ul class="mt-6 space-y-2 text-slate-700">
-      <li>✔ [Achievement 1, e.g. automated reporting that saved X hours/week]</li>
-      <li>✔ [Achievement 2]</li>
-      <li>✔ [Achievement 3]</li>
-    </ul>
+    <h3 class="mt-12 text-xl font-semibold">Example projects</h3>
+	<div class="mt-6 grid gap-6 md:grid-cols-2">
+	{projects.map((p) => (
+		<div class="rounded-xl border border-slate-200 p-6">
+		<h4 class="font-semibold">{p.title}</h4>
+		<p class="mt-2 text-slate-600">{p.text}</p>
+		</div>
+  		))}
+	</div>
   </section>
 
   <!-- CONTACT -->
