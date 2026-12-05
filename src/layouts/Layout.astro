@@ -1,0 +1,31 @@
+---
+import '../styles/global.css';
+const { title = 'Pathum Don | AI & Automation for Small Businesses' } = Astro.props;
+---
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content="AI chat bots, automations and lead-generation websites that help small businesses save time and win more customers." />
+  </head>
+  <body class="bg-white text-slate-800 antialiased">
+    <header class="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur">
+      <nav class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
+        <a href="/" class="text-lg font-bold">Pathum Don</a>
+        <div class="flex items-center gap-6 text-sm">
+          <a href="#services" class="hidden hover:text-teal-600 sm:block">Services</a>
+          <a href="#about" class="hidden hover:text-teal-600 sm:block">About</a>
+          <a href="#contact" class="rounded-lg bg-teal-600 px-4 py-2 font-semibold text-white hover:bg-teal-700">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main><slot /></main>
+
+    <footer class="border-t border-slate-200 py-8 text-center text-sm text-slate-500">
+      © {new Date().getFullYear()} Pathum Don · AI & Automation
+    </footer>
+  </body>
+</html>
