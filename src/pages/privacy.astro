@@ -1,0 +1,59 @@
+---
+import Layout from '../layouts/Layout.astro';
+const updated = '9 December 2026';
+const email = 'YOUR_EMAIL';
+---
+
+<Layout title="Privacy Policy | Pathum Don">
+  <main class="mx-auto max-w-3xl px-6 py-16 text-slate-700">
+    <h1 class="text-3xl font-bold text-slate-900">Privacy Policy</h1>
+    <p class="mt-2 text-sm text-slate-500">Last updated: {updated}</p>
+
+    <p class="mt-8">
+      This page explains what information Pathum Don ("I") collects when you use this website,
+      its AI assistant, the contact form or my WhatsApp assistant, and how I use it.
+    </p>
+
+    <h2 class="mt-10 text-xl font-semibold text-slate-900">What I collect</h2>
+    <ul class="mt-4 list-disc space-y-2 pl-6">
+      <li>Details you choose to share: your name, business name, email address and what you need help with.</li>
+      <li>Your WhatsApp number and profile name, if you message my WhatsApp assistant.</li>
+      <li>The messages you send to the website assistant or the WhatsApp assistant.</li>
+    </ul>
+
+    <h2 class="mt-10 text-xl font-semibold text-slate-900">How I use it</h2>
+    <ul class="mt-4 list-disc space-y-2 pl-6">
+      <li>To answer your questions about my services.</li>
+      <li>To contact you about your enquiry, if you asked me to.</li>
+    </ul>
+    <p class="mt-4">I do not sell your information or use it for advertising.</p>
+
+    <h2 class="mt-10 text-xl font-semibold text-slate-900">Services that process it</h2>
+    <ul class="mt-4 list-disc space-y-2 pl-6">
+      <li><strong>Google Gemini</strong> generates the assistant's replies from your messages.</li>
+      <li><strong>Google Cloud</strong> hosts the server that stores enquiries.</li>
+      <li><strong>Meta (WhatsApp)</strong> delivers WhatsApp messages.</li>
+      <li><strong>Telegram</strong> notifies me when a new enquiry arrives.</li>
+      <li><strong>Cloudflare</strong> hosts this website.</li>
+    </ul>
+
+    <h2 class="mt-10 text-xl font-semibold text-slate-900">How long I keep it</h2>
+    <p class="mt-4">
+      I keep enquiry details for up to 12 months after our last contact, then delete them,
+      unless we start working together.
+    </p>
+
+    <h2 class="mt-10 text-xl font-semibold text-slate-900">Your choices</h2>
+    <p class="mt-4">
+      You can ask me to show or delete the information I hold about you at any time.
+      Email <a class="text-teal-700 underline" href={`mailto:${email}`}>{email}</a>
+      or send "delete my data" on WhatsApp, and I will do it within 7 days.
+    </p>
+
+    <h2 class="mt-10 text-xl font-semibold text-slate-900">Contact</h2>
+    <p class="mt-4">
+      Pathum Don · AI & Automation · Sri Lanka & UAE ·
+      <a class="text-teal-700 underline" href={`mailto:${email}`}>{email}</a>
+    </p>
+  </main>
+</Layout>
