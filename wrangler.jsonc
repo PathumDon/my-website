@@ -1,0 +1,9 @@
+// Tells Cloudflare to publish the built website (the dist folder) as a static site.
+// With this file present, "wrangler deploy" skips its automatic setup step.
+{
+  "name": "my-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
