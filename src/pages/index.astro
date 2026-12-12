@@ -1,114 +1,151 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import HeroChat from '../components/HeroChat.astro';
+
+const whatsapp = 'https://wa.me/971559539381?text=Hi%20Pathum%2C%20I%27d%20like%20to%20know%20more%20about%20your%20services';
+const email = 'hello@pathumdon.com';
 
 const services = [
-  { title: 'Workflow Automation', text: 'Stop doing the same task every day. I connect the tools you already use, like forms, email and spreadsheets, so routine work happens automatically.' },
-  { title: 'AI Chat Bots', text: 'A friendly assistant on your website or WhatsApp that answers common questions 24/7 and collects customer enquiries for you.' },
-  { title: 'Lead-Generation Websites', text: 'A simple, mobile-friendly website that clearly explains what you do and makes it easy for customers to contact you.' },
-  { title: 'Excel Report Automation', text: 'Your daily, weekly or monthly Excel reports built automatically. No more copying and pasting data by hand.' },
+  {
+    title: 'Workflow automation',
+    before: 'Typing the same order details into email, a spreadsheet and an invoice.',
+    after: 'You enter it once. Everything else updates on its own.',
+  },
+  {
+    title: 'AI chat bots',
+    before: 'A question sent at 11 pm waits until morning, or goes to a competitor.',
+    after: 'An assistant on your website or WhatsApp answers right away and saves the enquiry for you.',
+  },
+  {
+    title: 'Lead-generation websites',
+    before: 'People find you online but can’t tell what you offer or how to reach you.',
+    after: 'A clear, mobile-friendly page with one obvious way to get in touch.',
+  },
+  {
+    title: 'Excel report automation',
+    before: 'An afternoon every week spent copying data into the same report.',
+    after: 'The report builds itself and arrives in your inbox.',
+  },
 ];
 
-const projects = [
-  { title: 'Field Appointment Planner', text: 'A capacity-planning concept that assigns appointments by zone and time slot, so field teams get balanced schedules and customers get faster visits.' },
-  { title: 'Operations Reporting Dashboard', text: 'A reporting concept that tracks incoming requests, completed work, backlog and SLA in one view, so managers can spot delays early.' },
+const steps = [
+  { title: 'Free chat', text: 'Tell me what takes up your time. I’ll suggest what can be automated, in plain language.' },
+  { title: 'I build it', text: 'I set everything up with the tools you already use, and show you how it works.' },
+  { title: 'You save time', text: 'Routine work runs on its own, so you can focus on your customers.' },
 ];
+
+const project = {
+  title: 'Order tracking site for operations and sales teams',
+  text: 'A SharePoint site that follows every order from the first enquiry to delivery, so nothing gets lost between teams.',
+  features: [
+    'One shared tracker where everyone sees where each order is',
+    'Automatic workflows that move orders to the next step and alert the right person',
+    'Productivity tracking for each team member',
+    'An Excel dashboard that shows progress at a glance',
+  ],
+};
 ---
 <Layout>
-  <!-- HERO -->
-  <section class="mx-auto max-w-5xl px-4 py-20 md:py-28">
-    <p class="text-sm font-semibold uppercase tracking-wide text-teal-600">Simple AI & automation · no tech skills needed</p>
-    <h1 class="mt-3 text-4xl font-bold leading-tight md:text-5xl">
-      Save hours every week and never miss a customer enquiry.
-    </h1>
-    <p class="mt-5 max-w-2xl text-lg text-slate-600">
-      I'm Pathum, a process automation specialist with 10+ years in telecommunications.
-      I help small businesses use AI chat bots and automations to grow sales and cut busywork.
-    </p>
-    <div class="mt-8 flex flex-wrap gap-4">
-      <a href="#contact" class="rounded-lg bg-teal-600 px-6 py-3 font-semibold text-white hover:bg-teal-700">Book a free call</a>
-      <a href="#services" class="rounded-lg border border-slate-300 px-6 py-3 font-semibold hover:bg-slate-50">See services</a>
-	  <p class="mt-6 text-sm text-slate-500">📍 Serving Sri Lanka & UAE · English & සිංහල</p>
-    </div>
-  </section>
+  <HeroChat />
 
   <!-- SERVICES -->
-  <section id="services" class="bg-slate-50 py-20">
-    <div class="mx-auto max-w-5xl px-4">
-      <h2 class="text-3xl font-bold">Services</h2>
-      <div class="mt-10 grid gap-6 md:grid-cols-2">
+  <section id="services" class="scroll-mt-16 border-y border-line bg-white py-20 lg:py-24">
+    <div class="mx-auto max-w-6xl px-5">
+      <h2 class="text-3xl font-extrabold sm:text-4xl">What changes for your business</h2>
+      <p class="mt-3 max-w-xl text-lg text-muted">Four things I build, and the busywork each one removes.</p>
+      <div class="mt-12 grid gap-x-12 gap-y-12 md:grid-cols-2">
         {services.map((s) => (
-          <div class="rounded-xl border border-slate-200 bg-white p-6">
-            <h3 class="text-lg font-semibold">{s.title}</h3>
-            <p class="mt-2 text-slate-600">{s.text}</p>
-          </div>
+          <article class="border-t-2 border-ink pt-5">
+            <h3 class="text-xl font-bold">{s.title}</h3>
+            <dl class="mt-4 space-y-3">
+              <div class="flex gap-3">
+                <dt class="w-14 shrink-0 pt-0.5 text-sm font-bold text-muted">Before</dt>
+                <dd class="text-muted">{s.before}</dd>
+              </div>
+              <div class="flex gap-3">
+                <dt class="w-14 shrink-0 pt-0.5 text-sm font-bold text-signal">After</dt>
+                <dd class="font-bold">{s.after}</dd>
+              </div>
+            </dl>
+          </article>
         ))}
       </div>
     </div>
   </section>
-  
-<!-- HOW IT WORKS -->
-<section class="mx-auto max-w-5xl px-4 py-20">
-  <h2 class="text-3xl font-bold">How it works</h2>
-  <div class="mt-10 grid gap-8 md:grid-cols-3">
-    <div>
-      <p class="text-4xl font-bold text-teal-600">1</p>
-      <h3 class="mt-2 text-lg font-semibold">Free chat</h3>
-      <p class="mt-1 text-slate-600">Tell me what takes up your time. I'll suggest what can be automated, in plain language.</p>
-    </div>
-    <div>
-      <p class="text-4xl font-bold text-teal-600">2</p>
-      <h3 class="mt-2 text-lg font-semibold">I build it</h3>
-      <p class="mt-1 text-slate-600">I set everything up with the tools you already use, and show you how it works.</p>
-    </div>
-    <div>
-      <p class="text-4xl font-bold text-teal-600">3</p>
-      <h3 class="mt-2 text-lg font-semibold">You save time</h3>
-      <p class="mt-1 text-slate-600">Routine work runs on its own, so you can focus on your customers.</p>
-    </div>
-  </div>
-</section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="mx-auto max-w-6xl scroll-mt-16 px-5 py-20 lg:py-24">
+    <h2 class="text-3xl font-extrabold sm:text-4xl">How it works</h2>
+    <ol class="relative mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+      <span aria-hidden="true" class="absolute left-5 right-[calc((100%-4rem)/3-1.25rem)] top-5 hidden h-0.5 bg-line md:block"></span>
+      {steps.map((s, i) => (
+        <li class="relative">
+          <span class="relative grid h-10 w-10 place-items-center rounded-full bg-ink font-display font-extrabold text-lamp">{i + 1}</span>
+          <h3 class="mt-4 text-xl font-bold">{s.title}</h3>
+          <p class="mt-2 max-w-xs text-muted">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
 
   <!-- ABOUT -->
-  <section id="about" class="mx-auto max-w-5xl px-4 py-20">
-    <h2 class="text-3xl font-bold">About me</h2>
-    <p class="mt-5 max-w-3xl text-lg text-slate-600">
-      For over 10 years I've analysed and automated processes in the telecom industry.
-      Now I bring that same thinking to small businesses: find the repetitive work, automate it, and free you up to serve customers.
-    </p>
-    <h3 class="mt-12 text-xl font-semibold">Example projects</h3>
-	<div class="mt-6 grid gap-6 md:grid-cols-2">
-	{projects.map((p) => (
-		<div class="rounded-xl border border-slate-200 p-6">
-		<h4 class="font-semibold">{p.title}</h4>
-		<p class="mt-2 text-slate-600">{p.text}</p>
-		</div>
-  		))}
-	</div>
+  <section id="about" class="scroll-mt-16 border-t border-line bg-white py-20 lg:py-24">
+    <div class="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <div>
+        <h2 class="text-3xl font-extrabold sm:text-4xl">About me</h2>
+        <p class="mt-5 text-lg leading-relaxed text-muted">
+          For over 10 years I've analysed and automated processes in the telecom industry.
+          Now I bring that same thinking to small businesses: find the repetitive work, automate it, and free you up to serve customers.
+        </p>
+      </div>
+      <div>
+        <h3 class="text-lg font-bold">Something I've built</h3>
+        <div class="mt-4 rounded-3xl border border-line bg-paper p-6">
+          <h4 class="text-xl font-bold">{project.title}</h4>
+          <p class="mt-2 text-muted">{project.text}</p>
+          <ul class="mt-4 space-y-2">
+            {project.features.map((f) => (
+              <li class="flex gap-3">
+                <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-signal" aria-hidden="true"></span>
+                <span>{f}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- CONTACT -->
-  <section id="contact" class="bg-slate-900 py-20 text-white">
-    <div class="mx-auto max-w-xl px-4">
-      <h2 class="text-3xl font-bold">Let's talk</h2>
-      <p class="mt-3 text-slate-300">Tell me about your business and I'll reply within 24 hours.</p>
-      <form id="contact-form" class="mt-8 space-y-4">
-        <input name="name" required placeholder="Your name" class="w-full rounded-lg bg-white px-4 py-3 text-slate-900" />
-        <input name="email" type="email" required placeholder="Email" class="w-full rounded-lg bg-white px-4 py-3 text-slate-900" />
-        <input name="business" placeholder="Business name" class="w-full rounded-lg bg-white px-4 py-3 text-slate-900" />
-        <textarea name="message" rows="4" required placeholder="What would you like to improve?" class="w-full rounded-lg bg-white px-4 py-3 text-slate-900"></textarea>
-        <button type="submit" class="w-full rounded-lg bg-teal-500 px-6 py-3 font-semibold hover:bg-teal-400">Send message</button>
-		<p id="form-status" class="text-center text-sm text-teal-300"></p>
+  <section id="contact" class="scroll-mt-16 bg-ink py-20 text-white lg:py-24">
+    <div class="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <h2 class="text-3xl font-extrabold sm:text-4xl">Let's talk</h2>
+        <p class="mt-4 max-w-md text-lg text-white/75">Tell me about your business and I'll reply within 24 hours. The first chat is free.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={whatsapp} target="_blank" rel="noopener" class="rounded-full bg-signal px-6 py-3 font-bold hover:bg-signal-dark">Chat on WhatsApp</a>
+          <a href={`mailto:${email}`} class="rounded-full border-2 border-white/40 px-6 py-3 font-bold hover:border-white">Email {email}</a>
+        </div>
+      </div>
+
+      <form id="contact-form" class="space-y-4 rounded-3xl bg-white p-6 text-ink sm:p-8">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block text-sm font-bold">Your name
+            <input name="name" required autocomplete="name" class="mt-1.5 w-full rounded-xl border border-line bg-paper px-4 py-3 text-base font-normal outline-none focus:border-signal" />
+          </label>
+          <label class="block text-sm font-bold">Email
+            <input name="email" type="email" required autocomplete="email" class="mt-1.5 w-full rounded-xl border border-line bg-paper px-4 py-3 text-base font-normal outline-none focus:border-signal" />
+          </label>
+        </div>
+        <label class="block text-sm font-bold">Business name <span class="font-normal text-muted">(optional)</span>
+          <input name="business" autocomplete="organization" class="mt-1.5 w-full rounded-xl border border-line bg-paper px-4 py-3 text-base font-normal outline-none focus:border-signal" />
+        </label>
+        <label class="block text-sm font-bold">What would you like to improve?
+          <textarea name="message" rows="4" required class="mt-1.5 w-full rounded-xl border border-line bg-paper px-4 py-3 text-base font-normal outline-none focus:border-signal"></textarea>
+        </label>
+        <button type="submit" class="w-full rounded-full bg-ink px-6 py-3.5 font-bold text-white hover:bg-ink-soft disabled:opacity-60">Send message</button>
+        <p id="form-status" role="status" class="text-center text-sm font-bold text-signal"></p>
       </form>
-	  <div class="mt-8 border-t border-slate-700 pt-8 text-center">
-  <p class="text-slate-300">Prefer to message directly?</p>
-  <div class="mt-4 flex flex-wrap justify-center gap-4">
-    <a href="https://wa.me/971559539381?text=Hi%20Pathum%2C%20I%27d%20like%20to%20know%20more%20about%20your%20services"
-       target="_blank" rel="noopener"
-       class="rounded-lg bg-green-600 px-6 py-3 font-semibold hover:bg-green-500">💬 WhatsApp</a>
-    <a href="mailto:hello@pathumdon.com"
-       class="rounded-lg border border-slate-500 px-6 py-3 font-semibold hover:bg-slate-800">✉️ Email</a>
-  </div>
-</div>
     </div>
   </section>
 </Layout>
@@ -133,7 +170,7 @@ const projects = [
       status.textContent = "Thanks! I'll get back to you within 24 hours.";
     } catch (err) {
       console.error(err);
-      status.textContent = "Sorry, that didn't send. Please use WhatsApp or email below.";
+      status.textContent = "That didn't send. Please message me on WhatsApp or by email instead.";
     }
     button.disabled = false;
     button.textContent = 'Send message';

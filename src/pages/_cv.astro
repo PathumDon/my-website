@@ -1,0 +1,163 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const email = 'hello@pathumdon.com';
+const whatsapp = 'https://wa.me/971559539381?text=Hi%20Pathum%2C%20I%20saw%20your%20CV';
+
+const experience = [
+  {
+    role: 'Freelance AI & automation specialist',
+    place: 'Self-employed, Sri Lanka and UAE',
+    dates: '2026 – present',
+    points: [
+      'Build AI chat bots, workflow automations and lead-generation websites for small businesses.',
+      'Built and run pathumdon.com: a website with an AI assistant that answers visitors in English and Sinhala and sends new enquiries to my phone.',
+      'Built a WhatsApp assistant on the official WhatsApp Business Platform that answers customers and saves leads automatically.',
+    ],
+  },
+  {
+    role: 'Supervisor, Enterprise Channel Operations',
+    place: 'du (Emirates Integrated Telecommunications Company PJSC), Dubai, UAE',
+    dates: '2017 – present',
+    points: [
+      'Run day-to-day enterprise channel operations and improve how the team works.',
+      'Produce daily SLA and productivity reports that management uses to make decisions.',
+      'Design and roll out automations that speed up order fulfilment.',
+      'Manage robotic process automation (RPA) bots that take repetitive work off the team.',
+      'Raised team productivity by bringing process automation tools into daily work.',
+    ],
+  },
+  {
+    role: 'Sales Support Executive',
+    place: 'du (Emirates Integrated Telecommunications Company PJSC), Dubai, UAE',
+    dates: '2014 – 2017',
+    points: [
+      'Supported large enterprise clients through the full sales cycle.',
+      'Streamlined fulfilment so services were delivered accurately and on time.',
+      'Managed post-sale accounts and kept client relationships strong.',
+      'Kept work within agreed SLAs while managing a busy workload.',
+    ],
+  },
+];
+
+const skills = [
+  { group: 'Data & reporting', items: ['Microsoft Excel', 'Power Query', 'Power Pivot', 'Power BI', 'SLA & KPI reporting'] },
+  { group: 'Automation & AI', items: ['Pega Robotic Automation (RPA)', 'n8n workflows', 'Google Gemini', 'WhatsApp Business Platform', 'Python'] },
+  { group: 'Web', items: ['Astro', 'Tailwind CSS', 'Docker', 'Google Cloud', 'Cloudflare'] },
+  { group: 'Ways of working', items: ['Process optimisation', 'Analytical thinking', 'Problem-solving', 'Team collaboration', 'Adaptability'] },
+];
+
+const education = [
+  { name: 'Level 7 Diploma in Data Science', place: 'London College of Professional Studies', dates: '' },
+  { name: 'Diploma in Systems Analysis', place: 'Al Aqsa Institute, Dubai, UAE', dates: '2019 – 2020' },
+  { name: 'Diploma in IT', place: 'SITC Campus, Sri Lanka', dates: '' },
+  { name: 'Certificate in Computer Programming', place: 'National Youth Services Council, Sri Lanka', dates: '2009' },
+];
+---
+<Layout title="Pathum Don | CV" description="CV of Pathum Don: 10+ years in telecom operations, SLA reporting and process automation, now building AI chat bots and automations for small businesses.">
+  <article class="cv mx-auto max-w-4xl px-5 py-10 sm:py-14">
+    <!-- Header -->
+    <header class="flex flex-col gap-6 border-b-2 border-ink pb-8 sm:flex-row sm:items-center">
+      <img src="/pathum.webp" alt="Illustrated portrait of Pathum Don" width="160" height="160" class="h-24 w-24 rounded-full ring-4 ring-white sm:h-28 sm:w-28" />
+      <div class="flex-1">
+        <h1 class="text-4xl font-extrabold leading-tight sm:text-5xl">Pathum Don</h1>
+        <p class="mt-1 text-sm text-muted">Pathum Chathuranga on official documents</p>
+        <p class="mt-3 text-xl font-bold">Operations analyst and automation specialist</p>
+        <p class="mt-1 text-muted">Based in the UAE. Working with clients in the UAE and Sri Lanka.</p>
+      </div>
+    </header>
+
+    <div class="no-print mt-6 flex flex-wrap gap-3">
+      <button type="button" id="download-cv" class="rounded-full bg-ink px-5 py-2.5 font-bold text-white hover:bg-ink-soft">Download PDF</button>
+      <a href={whatsapp} target="_blank" rel="noopener" class="rounded-full bg-signal px-5 py-2.5 font-bold text-white hover:bg-signal-dark">Message me on WhatsApp</a>
+      <a href={`mailto:${email}`} class="rounded-full border-2 border-ink px-5 py-2 font-bold hover:bg-ink hover:text-white">Email me</a>
+    </div>
+
+    <p class="print-contact mt-4 hidden text-sm">{email} | pathumdon.com | WhatsApp +971 55 953 9381</p>
+
+    <!-- Summary -->
+    <section class="mt-10">
+      <h2 class="text-sm font-bold text-signal">Summary</h2>
+      <p class="mt-2 max-w-3xl text-lg leading-relaxed">
+        I've spent more than 10 years in telecom operations, most of them supervising enterprise channel operations.
+        My work centres on data, reporting and automation: daily SLA and productivity reports for management,
+        RPA bots that take over repetitive work, and process changes that make fulfilment faster.
+        I now use the same skills to build AI chat bots and automations for small businesses.
+      </p>
+    </section>
+
+    <!-- Experience -->
+    <section class="mt-10">
+      <h2 class="text-sm font-bold text-signal">Experience</h2>
+      <ol class="mt-3 space-y-8">
+        {experience.map((job) => (
+          <li class="cv-block grid gap-2 sm:grid-cols-[9.5rem_1fr] sm:gap-6">
+            <p class="pt-1 text-sm font-bold text-muted">{job.dates}</p>
+            <div>
+              <h3 class="text-xl font-bold">{job.role}</h3>
+              <p class="text-muted">{job.place}</p>
+              <ul class="mt-3 list-disc space-y-1.5 pl-5 marker:text-signal">
+                {job.points.map((pt) => <li>{pt}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- Skills -->
+    <section class="cv-block mt-10">
+      <h2 class="text-sm font-bold text-signal">Skills</h2>
+      <dl class="mt-3 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+        {skills.map((s) => (
+          <div>
+            <dt class="font-bold">{s.group}</dt>
+            <dd class="mt-1 text-muted">{s.items.join(', ')}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <!-- Education -->
+    <section class="cv-block mt-10">
+      <h2 class="text-sm font-bold text-signal">Education and qualifications</h2>
+      <ul class="mt-3 divide-y divide-line border-y border-line">
+        {education.map((e) => (
+          <li class="grid gap-1 py-3 sm:grid-cols-[9.5rem_1fr] sm:gap-6">
+            <p class="text-sm font-bold text-muted">{e.dates}</p>
+            <div>
+              <p class="font-bold">{e.name}</p>
+              <p class="text-muted">{e.place}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Languages -->
+    <section class="cv-block mt-10">
+      <h2 class="text-sm font-bold text-signal">Languages</h2>
+      <p class="mt-2">English and Sinhala (<span lang="si">සිංහල</span>)</p>
+    </section>
+
+    <p class="no-print mt-12 rounded-2xl bg-signal-tint px-5 py-4">
+      Have a question about my experience? <a href="/#chat" class="font-bold text-signal-dark underline underline-offset-4">Ask my AI assistant</a> or message me directly.
+    </p>
+  </article>
+</Layout>
+
+<style>
+  @media print {
+    @page { size: A4; margin: 14mm 16mm; }
+    .cv { max-width: none; padding: 0; font-size: 10.5pt; }
+    .cv h1 { font-size: 24pt; }
+    .cv .text-lg { font-size: 11pt; }
+    .cv .print-contact { display: block; }
+    .cv-block, .cv li { break-inside: avoid; }
+    .cv section { margin-top: 18pt; }
+  }
+</style>
+
+<script>
+  document.getElementById('download-cv')?.addEventListener('click', () => window.print());
+</script>

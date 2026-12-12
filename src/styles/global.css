@@ -1,1 +1,78 @@
 @import "tailwindcss";
+@import "@fontsource/schibsted-grotesk/600.css";
+@import "@fontsource/schibsted-grotesk/700.css";
+@import "@fontsource/schibsted-grotesk/800.css";
+@import "@fontsource/schibsted-grotesk/400.css";
+@import "@fontsource/noto-sans-sinhala/400.css";
+@import "@fontsource/noto-sans-sinhala/600.css";
+
+@theme {
+  --color-paper: #f5f6f1;
+  --color-ink: #17251f;
+  --color-ink-soft: #24382f;
+  --color-signal: #2e6b4f;
+  --color-signal-dark: #245640;
+  --color-signal-tint: #e4eee6;
+  --color-lamp: #f2b33d;
+  --color-lamp-tint: #fdf1d6;
+  --color-muted: #56645c;
+  --color-line: #dce2d8;
+
+  --font-display: "Schibsted Grotesk", "Noto Sans Sinhala", system-ui, sans-serif;
+  --font-body: "Schibsted Grotesk", "Noto Sans Sinhala", system-ui, sans-serif;
+}
+
+html {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-paper);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-lamp);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Hero conversation: the greeting plays once on load */
+.chat-step {
+  opacity: 0;
+  transform: translateY(6px);
+  animation: chat-in 0.4s ease-out forwards;
+}
+.chat-step:nth-child(1) { animation-delay: 0.2s; }
+.chat-step:nth-child(2) { animation-delay: 0.9s; }
+.chat-step:nth-child(3) { animation-delay: 1.5s; }
+
+@keyframes chat-in {
+  to { opacity: 1; transform: none; }
+}
+
+.typing span {
+  display: inline-block;
+  width: 6px; height: 6px; margin: 0 1.5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+  animation: blink 1s infinite;
+}
+.typing span:nth-child(2) { animation-delay: 0.15s; }
+.typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes blink { 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .chat-step { animation: none; opacity: 1; transform: none; }
+  .typing span { animation: none; opacity: 0.7; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  html, body { background: #fff !important; }
+}
