@@ -46,7 +46,7 @@ const bubble = 'w-fit max-w-[92%] rounded-3xl rounded-bl-md border border-line b
           <button class="rounded-full bg-signal px-5 py-2.5 font-bold text-white hover:bg-signal-dark">Send</button>
         </form>
         <p class="chat-step mt-3 text-sm text-muted" style="animation-delay: 2.3s">
-          Prefer a real person? <a href="https://wa.me/971559539381?text=Hi%20Pathum" target="_blank" rel="noopener" class="font-bold text-signal underline underline-offset-4">Message me on WhatsApp</a>.
+          Prefer WhatsApp? <a href="https://wa.me/94760709915?text=Hi%20Pathum" target="_blank" rel="noopener" class="font-bold text-signal underline underline-offset-4">Message me on WhatsApp</a>.
         </p>
     </div>
   </div>
@@ -102,7 +102,7 @@ const bubble = 'w-fit max-w-[92%] rounded-3xl rounded-bl-md border border-line b
       reply.textContent = data.reply ?? data.output ?? "I couldn't answer that one. Please message Pathum on WhatsApp.";
     } catch (err) {
       console.error(err);
-      reply.innerHTML = 'The assistant is offline right now. Please <a class="font-bold text-signal underline" href="https://wa.me/971559539381?text=Hi%20Pathum" target="_blank" rel="noopener">message me on WhatsApp</a> instead.';
+      reply.innerHTML = 'The assistant is offline right now. Please <a class="font-bold text-signal underline" href="https://wa.me/94760709915?text=Hi%20Pathum" target="_blank" rel="noopener">message me on WhatsApp</a> instead.';
     }
     reply.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
