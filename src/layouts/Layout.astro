@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { startingPrice } from '../site';
 const {
   title = 'Pathum Don | AI & Automation for Small Businesses',
   description = 'AI chat bots, automations and lead-generation websites that help small businesses in Sri Lanka save time and win more customers.',
@@ -30,11 +31,22 @@ const {
           <img src="/pathum.webp" alt="" width="36" height="36" class="h-9 w-9 rounded-full" />
           Pathum Don
         </a>
-        <div class="flex items-center gap-6 text-[15px]">
+        <div class="flex items-center gap-2 text-[15px] md:gap-6">
           <a href="/#services" class="hidden text-muted hover:text-ink md:block">Services</a>
           <a href="/#how" class="hidden text-muted hover:text-ink md:block">How it works</a>
+          {startingPrice && <a href="/#pricing" class="hidden text-muted hover:text-ink md:block">Pricing</a>}
           <a href="/#about" class="hidden text-muted hover:text-ink md:block">About</a>
-          <a href="/#contact" class="rounded-full bg-ink px-4 py-2 font-bold text-white hover:bg-ink-soft">Talk to me</a>
+          <a href="/#contact" class="rounded-full bg-ink px-4 py-2 font-bold text-white hover:bg-ink-soft max-[359px]:hidden">Contact</a>
+          <details id="mobile-menu" class="relative md:hidden">
+            <summary aria-label="Menu" class="grid h-11 w-11 cursor-pointer list-none place-items-center rounded-full border border-line bg-white text-xl [&::-webkit-details-marker]:hidden">☰</summary>
+            <div class="absolute right-0 top-full mt-2 w-48 rounded-2xl border border-line bg-white p-2 shadow-lg">
+              <a href="/#services" class="block rounded-xl px-4 py-3">Services</a>
+              <a href="/#how" class="block rounded-xl px-4 py-3">How it works</a>
+              {startingPrice && <a href="/#pricing" class="block rounded-xl px-4 py-3">Pricing</a>}
+              <a href="/#about" class="block rounded-xl px-4 py-3">About</a>
+              <a href="/#contact" class="block rounded-xl px-4 py-3">Contact</a>
+            </div>
+          </details>
         </div>
       </nav>
     </header>
@@ -47,5 +59,11 @@ const {
         <a href="/privacy" class="underline underline-offset-4 hover:text-ink">Privacy policy</a>
       </div>
     </footer>
+    <script>
+      const menu = document.getElementById('mobile-menu') as HTMLDetailsElement;
+      menu.addEventListener('click', (e) => {
+        if ((e.target as HTMLElement).closest('a')) menu.open = false;
+      });
+    </script>
   </body>
 </html>

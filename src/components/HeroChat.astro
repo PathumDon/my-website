@@ -41,10 +41,10 @@ const quickReplies = [
   </div>
 </section>
 
-<!-- Appears once the conversation scrolls out of view -->
+<!-- Appears while neither the chat nor the contact section is on screen -->
 <a id="back-to-chat" href="#chat" class="no-print fixed bottom-5 right-5 z-40 flex translate-y-24 items-center gap-2.5 rounded-full bg-ink py-2 pl-2 pr-5 font-bold text-white opacity-0 shadow-lg transition duration-300 hover:bg-ink-soft" aria-hidden="true" tabindex="-1">
   <img src="/pathum.webp" alt="" width="36" height="36" class="h-9 w-9 rounded-full" />
-  Chat with me
+  <span class="sm:hidden">Ask AI</span><span class="hidden sm:inline">Ask my AI assistant</span>
 </a>
 
 <script>
@@ -75,8 +75,27 @@ const quickReplies = [
     return li;
   }
 
-  async function send(text: string) {
-    quick.remove();
+  // Build replies from text nodes, never innerHTML, so a reply can't inject code into the page
+  function renderReply(el: HTMLElement, text: string) {
+    const phone = /(\+94(?:[\s-]?\d){9})/g;
+    el.replaceChildren(...text.split(phone).map((part, i) => {
+      if (i % 2 === 0) return document.createTextNode(part);
+      const link = document.createElement('a');
+      link.href = 'https://wa.me/' + part.replace(/\D/g, '');
+      link.textContent = part;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.className = 'font-bold text-signal underline underline-offset-4';
+      return link;
+    }));
+  }
+
+  let busy = false; // stops double sends while a reply is loading
+
+  async function send(text: string, chip?: HTMLButtonElement) {
+    if (busy) return;
+    busy = true;
+    chip?.remove();
     add('user').textContent = text;
     const reply = add('bot');
     reply.innerHTML = '<span class="typing" aria-label="Typing"><span></span><span></span><span></span></span>';
@@ -88,23 +107,25 @@ const quickReplies = [
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
-      reply.textContent = data.reply ?? data.output ?? "I couldn't answer that one. Please message Pathum on WhatsApp.";
+      renderReply(reply, data.reply ?? data.output ?? "I couldn't answer that one. Please message Pathum on WhatsApp.");
     } catch (err) {
       console.error(err);
-      reply.innerHTML = 'The assistant is offline right now. Please <a class="font-bold text-signal underline" href="https://wa.me/94760709915?text=Hi%20Pathum" target="_blank" rel="noopener">message me on WhatsApp</a> instead.';
+      renderReply(reply, 'The assistant is offline right now. Please message Pathum on WhatsApp at +94 76 070 9915.');
+    } finally {
+      busy = false;
+      reply.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
-    reply.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
   quick.addEventListener('click', (e) => {
-    const btn = (e.target as HTMLElement).closest('button.quick') as HTMLButtonElement | null;
-    if (btn?.dataset.message) send(btn.dataset.message);
+    const chip = (e.target as HTMLElement).closest<HTMLButtonElement>('button.quick');
+    if (chip?.dataset.message) send(chip.dataset.message, chip);
   });
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const text = input.value.trim();
-    if (!text) return;
+    if (!text || busy) return;
     input.value = '';
     send(text);
   });
@@ -120,11 +141,19 @@ const quickReplies = [
 
   backToChat.addEventListener('click', () => setTimeout(() => input.focus({ preventScroll: true }), 400));
 
-  new IntersectionObserver(([entry]) => {
-    const show = !entry.isIntersecting;
+  // Hide the floating button while the chat or the contact form is on screen
+  const onScreen = new Set<Element>();
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) onScreen.add(entry.target);
+      else onScreen.delete(entry.target);
+    }
+    const show = onScreen.size === 0;
     backToChat.classList.toggle('opacity-0', !show);
     backToChat.classList.toggle('translate-y-24', !show);
     backToChat.setAttribute('aria-hidden', String(!show));
     backToChat.tabIndex = show ? 0 : -1;
-  }).observe(chat);
+  });
+  observer.observe(chat);
+  observer.observe(document.getElementById('contact')!);
 </script>
