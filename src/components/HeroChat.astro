@@ -1,5 +1,5 @@
 ---
-// The home page opens as a conversation with Pathum's AI assistant.
+// The home page opens with a large chat box for Pathum's AI assistant.
 // Quick replies send a ready-made question to the assistant.
 const quickReplies = [
   { label: 'I miss customer messages', message: 'I miss customer messages on WhatsApp and my website. Can you help?' },
@@ -7,47 +7,36 @@ const quickReplies = [
   { label: 'I need a website', message: 'I need a simple website for my business. What do you offer?' },
   { label: 'What does it cost?', message: 'How much does it cost to work with you?' },
 ];
-const bubble = 'w-fit max-w-[92%] rounded-3xl rounded-bl-md border border-line bg-white px-5 py-3.5 sm:max-w-[85%]';
 ---
 <section id="chat" class="scroll-mt-16 border-b border-line">
   <div class="mx-auto max-w-3xl px-5 pb-14 pt-8 sm:pb-20 sm:pt-12">
-    <div class="chat-step flex items-center gap-3">
-      <img src="/pathum.webp" alt="Illustrated portrait of Pathum Don" width="160" height="160" class="h-14 w-14 shrink-0 rounded-full ring-4 ring-white sm:h-16 sm:w-16" />
-      <div class="leading-tight">
-        <p class="font-display text-lg font-bold">Pathum Don</p>
-        <p class="text-sm text-muted">My AI assistant replies in seconds, in English or <span lang="si">සිංහල</span></p>
-      </div>
-    </div>
-    <div class="sm:pl-[4.75rem]">
-        <ol id="thread" class="mt-4 space-y-2.5" aria-live="polite">
-          <li class={`chat-step ${bubble} text-xl font-bold`}>Hi, I'm Pathum 👋</li>
-          <li class={`chat-step ${bubble} px-6 py-5`}>
-            <h1 class="text-[1.9rem] font-extrabold leading-[1.1] sm:text-[2.6rem]">
-              I help small businesses save hours every week and never miss a customer enquiry.
-            </h1>
-            <p class="mt-3 text-lg leading-relaxed text-muted">
-              After 10+ years automating work in telecoms, I now build AI chat bots, automations and simple websites for businesses in Sri Lanka.
-            </p>
-          </li>
-          <li class={`chat-step ${bubble} text-lg font-bold`}>What's taking up your time?</li>
-        </ol>
+    <h1 class="text-[1.9rem] font-extrabold leading-[1.1] sm:text-[2.6rem]">Never miss a customer. Save hours every week.</h1>
+    <p class="mt-3 text-lg leading-relaxed text-muted">I build AI chat bots, automations and simple websites for small businesses in Sri Lanka.</p>
 
-        <div id="quick-replies" class="chat-step mt-5 flex flex-wrap justify-end gap-2" style="animation-delay: 2s">
-          {quickReplies.map((q) => (
-            <button type="button" data-message={q.message} class="quick rounded-full border-2 border-ink bg-white px-4 py-2 text-[15px] font-bold hover:bg-ink hover:text-white">
-              {q.label}
-            </button>
-          ))}
-        </div>
+    <!-- Messages appear here, above the box, once the visitor sends something -->
+    <ol id="thread" class="mt-6 space-y-2.5 empty:mt-0" aria-live="polite"></ol>
 
-        <form id="hero-form" class="chat-step mt-5 flex gap-2 rounded-full border border-line bg-white p-1.5 shadow-sm focus-within:border-signal" style="animation-delay: 2.2s">
-          <label for="hero-input" class="sr-only">Ask Pathum's assistant a question</label>
-          <input id="hero-input" autocomplete="off" placeholder="Or type your own question" class="min-w-0 flex-1 rounded-full bg-transparent px-4 py-2.5 text-base outline-none" />
-          <button class="rounded-full bg-signal px-5 py-2.5 font-bold text-white hover:bg-signal-dark">Send</button>
-        </form>
-        <p class="chat-step mt-3 text-sm text-muted" style="animation-delay: 2.3s">
-          Prefer WhatsApp? <a href="https://wa.me/94760709915?text=Hi%20Pathum" target="_blank" rel="noopener" class="font-bold text-signal underline underline-offset-4">Message me on WhatsApp</a>.
-        </p>
+    <label for="hero-input" class="mt-5 flex items-center gap-2.5 font-bold">
+      <img src="/pathum.webp" alt="" width="36" height="36" class="h-9 w-9 rounded-full" />
+      <span>Ask my AI assistant, in English or <span lang="si">සිංහල</span></span>
+    </label>
+
+    <form id="hero-form" class="mt-3 rounded-3xl border-2 border-signal bg-white p-2 focus-within:ring-4 focus-within:ring-signal/20">
+      <textarea id="hero-input" rows="2" maxlength="500" autocomplete="off" placeholder="I have a bakery. How can you help me?" class="block w-full resize-none bg-transparent px-3 py-2 text-base outline-none placeholder:text-muted"></textarea>
+      <button aria-label="Send" class="ml-auto grid h-11 w-11 place-items-center rounded-full bg-signal text-xl font-bold text-white hover:bg-signal-dark">↑</button>
+    </form>
+
+    <p class="mt-3 text-sm text-muted">
+      <a href="https://wa.me/94760709915?text=Hi%20Pathum" target="_blank" rel="noopener" class="text-base font-bold text-signal underline underline-offset-4">Or WhatsApp me</a><br />
+      My assistant replies first, then I join personally.
+    </p>
+
+    <div id="quick-replies" class="mt-4 flex flex-wrap gap-2">
+      {quickReplies.map((q) => (
+        <button type="button" data-message={q.message} class="quick rounded-full border-2 border-ink bg-white px-4 py-2 text-[15px] font-bold hover:bg-ink hover:text-white">
+          {q.label}
+        </button>
+      ))}
     </div>
   </div>
 </section>
@@ -62,7 +51,7 @@ const bubble = 'w-fit max-w-[92%] rounded-3xl rounded-bl-md border border-line b
   const CHAT_URL = import.meta.env.PUBLIC_N8N_URL + '/chat';
   const thread = document.getElementById('thread')!;
   const form = document.getElementById('hero-form') as HTMLFormElement;
-  const input = document.getElementById('hero-input') as HTMLInputElement;
+  const input = document.getElementById('hero-input') as HTMLTextAreaElement;
   const quick = document.getElementById('quick-replies')!;
   const backToChat = document.getElementById('back-to-chat')!;
   const chat = document.getElementById('chat')!;
@@ -118,6 +107,15 @@ const bubble = 'w-fit max-w-[92%] rounded-3xl rounded-bl-md border border-line b
     if (!text) return;
     input.value = '';
     send(text);
+  });
+
+  // Enter sends and Shift+Enter starts a new line. isComposing stops Enter
+  // from sending a half-typed Sinhala word.
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      form.requestSubmit();
+    }
   });
 
   backToChat.addEventListener('click', () => setTimeout(() => input.focus({ preventScroll: true }), 400));

@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import HeroChat from '../components/HeroChat.astro';
+import { startingPrice } from '../site';
 
 const whatsapp = 'https://wa.me/94760709915?text=Hi%20Pathum%2C%20I%27d%20like%20to%20know%20more%20about%20your%20services';
 const email = 'hello@pathumdon.com';
@@ -25,6 +26,23 @@ const services = [
     title: 'Excel report automation',
     before: 'An afternoon every week spent copying data into the same report.',
     after: 'The report builds itself and arrives in your inbox.',
+  },
+];
+
+const demos = [
+  {
+    id: 'CRTXx9t1SiA',
+    image: '/work/excel-demo.jpg',
+    seconds: 41,
+    title: 'Messy sales sheet to clean report',
+    text: 'Send a messy sales sheet. Get back a clear summary and a cleaned Excel file.',
+  },
+  {
+    id: 'FxuCjO0N-cA',
+    image: '/work/whatsapp-demo.jpg',
+    seconds: 50,
+    title: 'A customer messages at 11:40 pm',
+    text: 'They get an instant answer, and I get an alert with their details.',
   },
 ];
 
@@ -73,8 +91,35 @@ const project = {
     </div>
   </section>
 
+  <!-- WORK -->
+  <section id="work" class="mx-auto max-w-6xl scroll-mt-16 px-5 py-20 lg:py-24">
+    <h2 class="text-3xl font-extrabold sm:text-4xl">See it working</h2>
+    <p class="mt-3 max-w-xl text-lg text-muted">Two short demos, each under a minute.</p>
+    <div class="mt-12 grid gap-10 md:grid-cols-2">
+      {demos.map((d) => (
+        <article>
+          <a
+            href={`https://youtu.be/${d.id}`}
+            target="_blank"
+            rel="noopener"
+            data-video-id={d.id}
+            data-title={d.title}
+            aria-label={`Play video: ${d.title}, ${d.seconds} seconds`}
+            class="demo-video relative block aspect-video overflow-hidden rounded-3xl bg-ink"
+          >
+            <img src={d.image} alt="" width="1280" height="720" loading="lazy" class="h-full w-full object-cover" />
+            <span aria-hidden="true" class="absolute bottom-4 left-4 rounded-full bg-white px-4 py-2 font-bold text-ink">▶ Play, {d.seconds} sec</span>
+          </a>
+          <h3 class="mt-4 text-xl font-bold">{d.title}</h3>
+          <p class="mt-2 text-muted">{d.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
   <!-- HOW IT WORKS -->
-  <section id="how" class="mx-auto max-w-6xl scroll-mt-16 px-5 py-20 lg:py-24">
+  <section id="how" class="scroll-mt-16 border-t border-line py-20 lg:py-24">
+    <div class="mx-auto max-w-6xl px-5">
     <h2 class="text-3xl font-extrabold sm:text-4xl">How it works</h2>
     <ol class="relative mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
       <span aria-hidden="true" class="absolute left-5 right-[calc((100%-4rem)/3-1.25rem)] top-5 hidden h-0.5 bg-line md:block"></span>
@@ -86,10 +131,22 @@ const project = {
         </li>
       ))}
     </ol>
+    </div>
   </section>
 
-  <!-- ABOUT -->
-  <section id="about" class="scroll-mt-16 border-t border-line bg-white py-20 lg:py-24">
+  <!-- PRICING: shows once startingPrice is set in src/site.ts -->
+  {startingPrice && (
+    <section id="pricing" class="scroll-mt-16 border-t border-line bg-white py-20 lg:py-24">
+      <div class="mx-auto max-w-6xl px-5">
+        <h2 class="text-3xl font-extrabold sm:text-4xl">What it costs</h2>
+        <p class="mt-5 text-2xl font-bold">Most small projects start from LKR {startingPrice}.</p>
+        <p class="mt-3 max-w-xl text-lg text-muted">You get a fixed price before I start, so there are no surprises. The first chat is free.</p>
+      </div>
+    </section>
+  )}
+
+  <!-- ABOUT: background alternates with the section above -->
+  <section id="about" class:list={['scroll-mt-16 border-t border-line py-20 lg:py-24', startingPrice ? 'bg-paper' : 'bg-white']}>
     <div class="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
       <div>
         <h2 class="text-3xl font-extrabold sm:text-4xl">About me</h2>
@@ -100,7 +157,7 @@ const project = {
       </div>
       <div>
         <h3 class="text-lg font-bold">Something I've built</h3>
-        <div class="mt-4 rounded-3xl border border-line bg-paper p-6">
+        <div class:list={['mt-4 rounded-3xl border border-line p-6', startingPrice ? 'bg-white' : 'bg-paper']}>
           <h4 class="text-xl font-bold">{project.title}</h4>
           <p class="mt-2 text-muted">{project.text}</p>
           <ul class="mt-4 space-y-2">
@@ -126,17 +183,22 @@ const project = {
           <a href={whatsapp} target="_blank" rel="noopener" class="rounded-full bg-signal px-6 py-3 font-bold hover:bg-signal-dark">Chat on WhatsApp</a>
           <a href={`mailto:${email}`} class="rounded-full border-2 border-white/40 px-6 py-3 font-bold hover:border-white">Email {email}</a>
         </div>
+        <p class="mt-4 text-white/75">My assistant replies first, then I join personally.</p>
       </div>
 
       <form id="contact-form" class="space-y-4 rounded-3xl bg-white p-6 text-ink sm:p-8">
+        <label class="block text-sm font-bold">Your name
+          <input name="name" required autocomplete="name" class="mt-1.5 w-full rounded-xl border border-line bg-paper px-4 py-3 text-base font-normal outline-none focus:border-signal" />
+        </label>
         <div class="grid gap-4 sm:grid-cols-2">
-          <label class="block text-sm font-bold">Your name
-            <input name="name" required autocomplete="name" class="mt-1.5 w-full rounded-xl border border-line bg-paper px-4 py-3 text-base font-normal outline-none focus:border-signal" />
+          <label class="block text-sm font-bold">WhatsApp or phone
+            <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="077 123 4567" pattern="[0-9+\s\(\)\-]{9,20}" title="Enter a phone number, for example 077 123 4567" class="mt-1.5 w-full rounded-xl border border-line bg-paper px-4 py-3 text-base font-normal outline-none focus:border-signal" />
           </label>
           <label class="block text-sm font-bold">Email
-            <input name="email" type="email" required autocomplete="email" class="mt-1.5 w-full rounded-xl border border-line bg-paper px-4 py-3 text-base font-normal outline-none focus:border-signal" />
+            <input name="email" type="email" autocomplete="email" class="mt-1.5 w-full rounded-xl border border-line bg-paper px-4 py-3 text-base font-normal outline-none focus:border-signal" />
           </label>
         </div>
+        <p class="text-sm text-muted">Fill in at least one, so I can reply.</p>
         <label class="block text-sm font-bold">Business name <span class="font-normal text-muted">(optional)</span>
           <input name="business" autocomplete="organization" class="mt-1.5 w-full rounded-xl border border-line bg-paper px-4 py-3 text-base font-normal outline-none focus:border-signal" />
         </label>
@@ -154,6 +216,20 @@ const project = {
   const form = document.getElementById('contact-form') as HTMLFormElement;
   const status = document.getElementById('form-status')!;
   const button = form.querySelector('button')!;
+
+  // Visitors can leave a phone number, an email or both, but not neither
+  const phoneField = form.elements.namedItem('phone') as HTMLInputElement;
+  const emailField = form.elements.namedItem('email') as HTMLInputElement;
+
+  function checkContact() {
+    const hasContact = phoneField.value.trim() || emailField.value.trim();
+    phoneField.setCustomValidity(hasContact ? '' : 'Please add a WhatsApp number or an email so I can reply.');
+  }
+
+  checkContact();
+  phoneField.addEventListener('input', checkContact);
+  emailField.addEventListener('input', checkContact);
+  form.addEventListener('reset', () => setTimeout(checkContact));
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -174,5 +250,23 @@ const project = {
     }
     button.disabled = false;
     button.textContent = 'Send message';
+  });
+</script>
+
+<script>
+  // The YouTube player loads only after a tap. Without this script, the link opens YouTube.
+  document.querySelectorAll<HTMLAnchorElement>('.demo-video').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const player = document.createElement('iframe');
+      player.src = `https://www.youtube-nocookie.com/embed/${link.dataset.videoId}?autoplay=1&playsinline=1&rel=0`;
+      player.title = link.dataset.title ?? '';
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.allowFullscreen = true;
+      player.className = 'block aspect-video w-full rounded-3xl border-0';
+      link.replaceWith(player);
+      player.focus();
+    });
   });
 </script>
