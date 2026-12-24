@@ -51,17 +51,6 @@ const steps = [
   { title: 'I build it', text: 'I set everything up with the tools you already use, and show you how it works.' },
   { title: 'You save time', text: 'Routine work runs on its own, so you can focus on your customers.' },
 ];
-
-const project = {
-  title: 'Order tracking system',
-  text: 'A shared site for operations and sales teams that follows every order from the first enquiry to delivery, so nothing gets lost between teams.',
-  features: [
-    'One shared tracker where everyone sees where each order is',
-    'Automatic workflows that move orders to the next step and alert the right person',
-    'Productivity tracking for each team member',
-    'An Excel dashboard that shows progress at a glance',
-  ],
-};
 ---
 <Layout>
   <HeroChat />
@@ -116,19 +105,6 @@ const project = {
         </article>
       ))}
     </div>
-
-    <article class="mt-12 rounded-3xl border border-line bg-white p-6 sm:p-8">
-      <h3 class="text-xl font-bold">{project.title}</h3>
-      <p class="mt-2 max-w-2xl text-muted">{project.text}</p>
-      <ul class="mt-4 grid gap-x-10 gap-y-2 md:grid-cols-2">
-        {project.features.map((f) => (
-          <li class="flex gap-3">
-            <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-signal" aria-hidden="true"></span>
-            <span>{f}</span>
-          </li>
-        ))}
-      </ul>
-    </article>
   </section>
 
   <!-- HOW IT WORKS -->
