@@ -53,8 +53,8 @@ const steps = [
 ];
 
 const project = {
-  title: 'Order tracking site for operations and sales teams',
-  text: 'A SharePoint site that follows every order from the first enquiry to delivery, so nothing gets lost between teams.',
+  title: 'Order tracking system',
+  text: 'A shared site for operations and sales teams that follows every order from the first enquiry to delivery, so nothing gets lost between teams.',
   features: [
     'One shared tracker where everyone sees where each order is',
     'Automatic workflows that move orders to the next step and alert the right person',
@@ -69,6 +69,7 @@ const project = {
   <!-- SERVICES -->
   <section id="services" class="scroll-mt-16 border-y border-line bg-white py-20 lg:py-24">
     <div class="mx-auto max-w-6xl px-5">
+      <p lang="si" class="mb-8 max-w-xl text-lg">කුඩා ව්‍යාපාර සඳහා AI chat bots, ස්වයංක්‍රීය වැඩසටහන් සහ සරල වෙබ් අඩවි හදලා දෙනවා. ඔබට සිංහලෙන් ප්‍රශ්න අහන්න පුළුවන්.</p>
       <h2 class="text-3xl font-extrabold sm:text-4xl">What changes for your business</h2>
       <p class="mt-3 max-w-xl text-lg text-muted">Four things I build, and the busywork each one removes.</p>
       <div class="mt-12 grid gap-x-12 gap-y-12 md:grid-cols-2">
@@ -115,6 +116,19 @@ const project = {
         </article>
       ))}
     </div>
+
+    <article class="mt-12 rounded-3xl border border-line bg-white p-6 sm:p-8">
+      <h3 class="text-xl font-bold">{project.title}</h3>
+      <p class="mt-2 max-w-2xl text-muted">{project.text}</p>
+      <ul class="mt-4 grid gap-x-10 gap-y-2 md:grid-cols-2">
+        {project.features.map((f) => (
+          <li class="flex gap-3">
+            <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-signal" aria-hidden="true"></span>
+            <span>{f}</span>
+          </li>
+        ))}
+      </ul>
+    </article>
   </section>
 
   <!-- HOW IT WORKS -->
@@ -147,29 +161,12 @@ const project = {
 
   <!-- ABOUT: background alternates with the section above -->
   <section id="about" class:list={['scroll-mt-16 border-t border-line py-20 lg:py-24', startingPrice ? 'bg-paper' : 'bg-white']}>
-    <div class="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-      <div>
-        <h2 class="text-3xl font-extrabold sm:text-4xl">About me</h2>
-        <p class="mt-5 text-lg leading-relaxed text-muted">
-          For over 10 years I've analysed and automated processes in the telecom industry.
-          Now I bring that same thinking to small businesses: find the repetitive work, automate it, and free you up to serve customers.
-        </p>
-      </div>
-      <div>
-        <h3 class="text-lg font-bold">Something I've built</h3>
-        <div class:list={['mt-4 rounded-3xl border border-line p-6', startingPrice ? 'bg-white' : 'bg-paper']}>
-          <h4 class="text-xl font-bold">{project.title}</h4>
-          <p class="mt-2 text-muted">{project.text}</p>
-          <ul class="mt-4 space-y-2">
-            {project.features.map((f) => (
-              <li class="flex gap-3">
-                <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-signal" aria-hidden="true"></span>
-                <span>{f}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+    <div class="mx-auto max-w-6xl px-5">
+      <h2 class="text-3xl font-extrabold sm:text-4xl">About me</h2>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
+        For over 10 years I've analysed and automated processes in the telecom industry.
+        Now I bring that same thinking to small businesses: find the repetitive work, automate it, and free you up to serve customers.
+      </p>
     </div>
   </section>
 
