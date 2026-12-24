@@ -40,6 +40,9 @@ h1, h2, h3, h4 {
   border-radius: 4px;
 }
 
+/* The chat box shows focus with a green ring on its border instead */
+#hero-input:focus-visible { outline: none; }
+
 .typing span {
   display: inline-block;
   width: 6px; height: 6px; margin: 0 1.5px;
