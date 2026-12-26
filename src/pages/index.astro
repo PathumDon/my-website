@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import HeroChat from '../components/HeroChat.astro';
-import { startingPrice } from '../site';
+import { startingPrice, monthlyCareFee, careChangesIncluded, careNotice } from '../site';
 
 const whatsapp = 'https://wa.me/94760709915?text=Hi%20Pathum%2C%20I%27d%20like%20to%20know%20more%20about%20your%20services';
 const email = 'hello@pathumdon.com';
@@ -31,18 +31,18 @@ const services = [
 
 const demos = [
   {
-    id: 'CRTXx9t1SiA',
-    image: '/work/excel-demo.jpg',
-    seconds: 41,
-    title: 'Messy sales sheet to clean report',
-    text: 'Send a messy sales sheet. Get back a clear summary and a cleaned Excel file.',
-  },
-  {
     id: 'FxuCjO0N-cA',
     image: '/work/whatsapp-demo.jpg',
     seconds: 50,
     title: 'A customer messages at 11:40 pm',
     text: 'They get an instant answer, and I get an alert with their details.',
+  },
+  {
+    id: 'CRTXx9t1SiA',
+    image: '/work/excel-demo.jpg',
+    seconds: 41,
+    title: 'Messy sales sheet to clean report',
+    text: 'Send a messy sales sheet. Get back a clear summary and a cleaned Excel file.',
   },
 ];
 
@@ -54,32 +54,6 @@ const steps = [
 ---
 <Layout>
   <HeroChat />
-
-  <!-- SERVICES -->
-  <section id="services" class="scroll-mt-16 border-y border-line bg-white py-20 lg:py-24">
-    <div class="mx-auto max-w-6xl px-5">
-      <p lang="si" class="mb-8 max-w-xl text-lg">ශ්‍රී ලංකාවේ කුඩා හා මධ්‍ය පරිමාණ ව්‍යාපාර (SME) සඳහා AI Chatbots, ව්‍යාපාරික කටයුතු පහසු කරන Automation සේවා සහ සරල, ආකර්ෂණීය වෙබ් අඩවි (Websites) නිර්මාණය. ඕනෑම ගැටලුවක් සිංහලෙන්ම අහලා දැනගන්න පුළුවන්.</p>
-      <h2 class="text-3xl font-extrabold sm:text-4xl">What changes for your business</h2>
-      <p class="mt-3 max-w-xl text-lg text-muted">Four things I build, and the busywork each one removes.</p>
-      <div class="mt-12 grid gap-x-12 gap-y-12 md:grid-cols-2">
-        {services.map((s) => (
-          <article class="border-t-2 border-ink pt-5">
-            <h3 class="text-xl font-bold">{s.title}</h3>
-            <dl class="mt-4 space-y-3">
-              <div class="flex gap-3">
-                <dt class="w-14 shrink-0 pt-0.5 text-sm font-bold text-muted">Before</dt>
-                <dd class="text-muted">{s.before}</dd>
-              </div>
-              <div class="flex gap-3">
-                <dt class="w-14 shrink-0 pt-0.5 text-sm font-bold text-signal">After</dt>
-                <dd class="font-bold">{s.after}</dd>
-              </div>
-            </dl>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
 
   <!-- WORK -->
   <section id="work" class="mx-auto max-w-6xl scroll-mt-16 px-5 py-20 lg:py-24">
@@ -107,8 +81,33 @@ const steps = [
     </div>
   </section>
 
+  <!-- SERVICES -->
+  <section id="services" class="scroll-mt-16 border-y border-line bg-white py-20 lg:py-24">
+    <div class="mx-auto max-w-6xl px-5">
+      <h2 class="text-3xl font-extrabold sm:text-4xl">What changes for your business</h2>
+      <p class="mt-3 max-w-xl text-lg text-muted">Four things I build, and the busywork each one removes.</p>
+      <div class="mt-12 grid gap-x-12 gap-y-12 md:grid-cols-2">
+        {services.map((s) => (
+          <article class="border-t-2 border-ink pt-5">
+            <h3 class="text-xl font-bold">{s.title}</h3>
+            <dl class="mt-4 space-y-3">
+              <div class="flex gap-3">
+                <dt class="w-14 shrink-0 pt-0.5 text-sm font-bold text-muted">Before</dt>
+                <dd class="text-muted">{s.before}</dd>
+              </div>
+              <div class="flex gap-3">
+                <dt class="w-14 shrink-0 pt-0.5 text-sm font-bold text-signal">After</dt>
+                <dd class="font-bold">{s.after}</dd>
+              </div>
+            </dl>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- HOW IT WORKS -->
-  <section id="how" class="scroll-mt-16 border-t border-line py-20 lg:py-24">
+  <section id="how" class="scroll-mt-16 py-20 lg:py-24">
     <div class="mx-auto max-w-6xl px-5">
     <h2 class="text-3xl font-extrabold sm:text-4xl">How it works</h2>
     <ol class="relative mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
@@ -130,7 +129,8 @@ const steps = [
       <div class="mx-auto max-w-6xl px-5">
         <h2 class="text-3xl font-extrabold sm:text-4xl">What it costs</h2>
         <p class="mt-5 text-2xl font-bold">Most small projects start from LKR {startingPrice}.</p>
-        <p class="mt-3 max-w-xl text-lg text-muted">You get a fixed price before I start, so there are no surprises. The first chat is free.</p>
+        <p class="mt-3 max-w-2xl text-lg text-muted">Chat bots and automations also have a monthly care fee from LKR {monthlyCareFee}, which covers hosting, monitoring, fixes and {careChangesIncluded} of small changes. For websites and reports, monthly care is optional. You'll know every cost before I start. The first chat is free.</p>
+        <p class="mt-3 max-w-2xl text-lg text-muted">You can stop monthly care with {careNotice} notice.</p>
       </div>
     </section>
   )}
